@@ -1,0 +1,102 @@
+# Experiment Configuration for Image Editing Benchmark
+
+# Dataset configurations
+datasets:
+  coco_50:
+    path: "data/coco_editing/coco_editing_50.csv"
+    name: "COCO-50"
+    description: "50 test cases from COCO"
+  
+  coco_10:
+    path: "data/coco_editing/coco_editing_10.csv"
+    name: "COCO-10"
+    description: "Quick test with 10 images"
+
+# Model configurations
+models:
+  masafusion:
+    num_steps: 50
+    guidance_scale: 7.5
+    fusion_start_step: 4
+    fusion_start_layer: 10
+  
+  instructp2p:
+    num_steps: 50
+    guidance_scale: 7.5
+    image_guidance_scale: 1.5
+  
+  pnp:
+    num_steps: 50
+    guidance_scale: 7.5
+    injection_step: 20
+  
+  nti:
+    num_steps: 50
+    guidance_scale: 7.5
+    inversion_steps: 50
+  
+  imagic:
+    num_steps: 50
+    guidance_scale: 7.5
+    optimization_steps: 25
+    lr: 0.01
+  
+  masactrl:
+    num_steps: 50
+    guidance_scale: 7.5
+    start_step: 4
+    start_layer: 10
+  
+  diffedit:
+    num_steps: 50
+    guidance_scale: 7.5
+    mask_steps: 10
+  
+  sde_diffedit:
+    num_steps: 50
+    guidance_scale: 7.5
+    mask_threshold: 0.3
+  
+  edict:
+    num_steps: 50
+    guidance_scale: 7.5
+    coupling_factor: 0.5
+  
+  tokenflow:
+    num_steps: 50
+    guidance_scale: 7.5
+  
+  negative_prompt_inversion:
+    num_steps: 50
+    guidance_scale: 7.5
+    negative_guidance_scale: 3.0
+  
+  nive:
+    num_steps: 50
+    guidance_scale: 7.5
+    optimization_steps: 10
+  
+  blended_diffusion:
+    num_steps: 50
+    guidance_scale: 7.5
+    strength: 0.8
+  
+  glide:
+    num_steps: 50
+    guidance_scale: 7.5
+    mask_type: 'center'
+
+# Evaluation settings
+evaluation:
+  device: "cuda"
+  gpu_id: 0
+  seed: 42
+  save_images: true
+  compute_image_reward: false  # Set to true for ImageReward metric (slower)
+
+# Output settings
+output:
+  base_dir: "results"
+  visualization_dir: "visualizations"
+  save_checkpoints: true
+  resume_from_checkpoint: true
